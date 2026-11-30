@@ -2,6 +2,7 @@ pipeline {
     agent any
 
     environment {
+        PATH = "C:\\Users\\EQUIPO\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
         IMAGE_NAME = "tiendasegura"
         CONTAINER_NAME = "tiendasegura-prod"
         PORT = "5000"
