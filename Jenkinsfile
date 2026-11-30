@@ -27,8 +27,8 @@ pipeline {
                 bat """
                     docker rm -f tiendasegura-test 2>nul || exit /b 0
                     docker run -d --name tiendasegura-test -p 5001:5000 -e DEBUG_METRICS=1 %IMAGE_NAME%:%BUILD_NUMBER%
-                    timeout /t 5 /nobreak >nul
-                    curl -f http://localhost:5001/health
+                    ping -n 7 127.0.0.1 >nul
+                    curl --retry 5 --retry-delay 2 -f http://localhost:5001/health
                 """
             }
         }
@@ -53,8 +53,8 @@ pipeline {
                 bat """
                     docker rm -f %CONTAINER_NAME% 2>nul || exit /b 0
                     docker run -d --name %CONTAINER_NAME% --restart unless-stopped -p %PORT%:5000 -e DEBUG_METRICS=1 %IMAGE_NAME%:%BUILD_NUMBER%
-                    timeout /t 4 /nobreak >nul
-                    curl -f http://localhost:%PORT%/health
+                    ping -n 6 127.0.0.1 >nul
+                    curl --retry 5 --retry-delay 2 -f http://localhost:%PORT%/health
                 """
             }
         }
